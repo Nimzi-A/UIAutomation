@@ -1,15 +1,21 @@
-﻿namespace PlaywrightFramework;
+﻿using FluentAssertions;
+using NUnit.Framework;
+using PlaywrightFramework.Fixtures;
+using PlaywrightFramework.Pages;
 
-public class Tests
+namespace PlaywrightFramework.Tests;
+
+public class GoogleSearchTests : BaseTest
 {
-    [SetUp]
-    public void Setup()
-    {
-    }
-
     [Test]
-    public void Test1()
+    public async Task Search_Should_Show_Results()
     {
-        Assert.Pass();
+        var google = new GooglePage(Page);
+
+        await google.GoToAsync();
+        await google.SearchAsync("Playwright .NET");
+
+        Page.Url.Should().Contain("search");
+        (await Page.TitleAsync()).Should().Contain("Playwright");
     }
 }
