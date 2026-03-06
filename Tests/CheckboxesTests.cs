@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PlaywrightFramework.Pages;
+using PlaywrightFramework.Utils;
 using PlaywrightFramework.Fixtures;
 
 namespace PlaywrightFramework.Tests
@@ -11,7 +12,7 @@ namespace PlaywrightFramework.Tests
         {
             var checkboxesPage = new CheckboxesPage(Page);
 
-            await Page.GotoAsync("https://the-internet.herokuapp.com/checkboxes");
+            await Page.GotoAsync(ConfigReader.BaseUrl + "/checkboxes");
 
             await checkboxesPage.CheckFirstCheckbox();
 

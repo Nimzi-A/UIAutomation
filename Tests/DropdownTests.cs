@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PlaywrightFramework.Pages;
+using PlaywrightFramework.Utils;
 
 using PlaywrightFramework.Fixtures;
 
@@ -12,7 +13,7 @@ namespace PlaywrightFramework.Tests
         {
             var dropdownPage = new DropdownPage(Page);
 
-            await Page.GotoAsync("https://the-internet.herokuapp.com/dropdown");
+            await Page.GotoAsync(ConfigReader.BaseUrl + "/dropdown");
 
             await dropdownPage.SelectOption("Option 1");
 

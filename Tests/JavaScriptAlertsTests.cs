@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PlaywrightFramework.Pages;
+using PlaywrightFramework.Utils;
 using PlaywrightFramework.Fixtures;
 
 namespace PlaywrightFramework.Tests
@@ -11,7 +12,7 @@ namespace PlaywrightFramework.Tests
         {
             var alertPage = new JavaScriptAlertsPage(Page);
 
-            await Page.GotoAsync("https://the-internet.herokuapp.com/javascript_alerts");
+            await Page.GotoAsync(ConfigReader.BaseUrl + "/javascript_alerts");
 
             Page.Dialog += async (sender, dialog) =>
             {

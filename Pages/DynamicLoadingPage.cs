@@ -1,4 +1,5 @@
 using Microsoft.Playwright;
+using PlaywrightFramework.Utils;
 using System.Threading.Tasks;
 
 namespace PlaywrightFramework.Pages
@@ -16,7 +17,7 @@ namespace PlaywrightFramework.Pages
 
         public async Task Navigate()
         {
-            await Page.GotoAsync("https://the-internet.herokuapp.com/dynamic_loading/1");
+            await Page.GotoAsync(ConfigReader.BaseUrl + "/dynamic_loading/1");
         }
 
         public async Task ClickStart()
