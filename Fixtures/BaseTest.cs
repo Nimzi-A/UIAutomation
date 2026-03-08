@@ -1,8 +1,11 @@
 using Microsoft.Playwright;
 using NUnit.Framework;
-using PlaywrightFramework.Utils;
+using UIAutomationFramework.Utils;
+using System;
+using System.IO;
+using NUnit.Framework.Interfaces;
 
-namespace PlaywrightFramework.Fixtures;
+namespace UIAutomationFramework.Fixtures;
 
 public abstract class BaseTest
 {
@@ -44,8 +47,45 @@ public abstract class BaseTest
     [TearDown]
     public async Task TearDown()
     {
-        await Context.CloseAsync();
-        await Browser.CloseAsync();
-        Playwright.Dispose();
+        if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+        {
+            try
+            {
+                var screenshotDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "TestResults", "Screenshots");
+
+                Directory.CreateDirectory(screenshotDir);
+
+                var testName = TestContext.CurrentContext.Test.Name;
+                var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+
+                var filePath = Path.Combine(screenshotDir, $"{testName}_{timestamp}.png");
+
+                if (Page != null && !Page.IsClosed)
+                {
+                    await Page.ScreenshotAsync(new PageScreenshotOptions
+                    {
+                        Path = filePath,
+                        FullPage = true
+                    });
+
+                    TestContext.AddTestAttachment(filePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Screenshot capture failed: {ex.Message}");
+            }
+        }
+
+        if (Page != null)
+            await Page.CloseAsync();
+
+        if (Context != null)
+            await Context.CloseAsync();
+
+        if (Browser != null)
+            await Browser.CloseAsync();
+
+        Playwright?.Dispose();
     }
 }

@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
-using PlaywrightFramework.Utils;
+using UIAutomationFramework.Utils;
 
-namespace PlaywrightFramework.Pages;
+namespace UIAutomationFramework.Pages;
 
 public class LoginPage
 {

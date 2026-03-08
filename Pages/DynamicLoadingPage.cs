@@ -1,8 +1,8 @@
 using Microsoft.Playwright;
-using PlaywrightFramework.Utils;
+using UIAutomationFramework.Utils;
 using System.Threading.Tasks;
 
-namespace PlaywrightFramework.Pages
+namespace UIAutomationFramework.Pages
 {
     public class DynamicLoadingPage : BasePage
     {

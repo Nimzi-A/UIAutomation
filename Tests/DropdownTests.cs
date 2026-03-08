@@ -1,10 +1,10 @@
 using NUnit.Framework;
-using PlaywrightFramework.Pages;
-using PlaywrightFramework.Utils;
+using UIAutomationFramework.Pages;
+using UIAutomationFramework.Utils;
 
-using PlaywrightFramework.Fixtures;
+using UIAutomationFramework.Fixtures;
 
-namespace PlaywrightFramework.Tests
+namespace UIAutomationFramework.Tests
 {
     public class DropdownTests : BaseTest
     {

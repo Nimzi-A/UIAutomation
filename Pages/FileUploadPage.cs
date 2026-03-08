@@ -1,6 +1,6 @@
 using Microsoft.Playwright;
 
-namespace PlaywrightFramework.Pages
+namespace UIAutomationFramework.Pages
 {
     public class FileUploadPage : BasePage
     {

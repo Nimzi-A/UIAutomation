@@ -1,11 +1,11 @@
 using FluentAssertions;
 using NUnit.Framework;
-using PlaywrightFramework.Fixtures;
+using UIAutomationFramework.Fixtures;
 
-using PlaywrightFramework.Pages;
-using PlaywrightFramework.Utils;
+using UIAutomationFramework.Pages;
+using UIAutomationFramework.Utils;
 
-namespace PlaywrightFramework.Tests;
+namespace UIAutomationFramework.Tests;
 
 public class LoginTests : BaseTest
 {
@@ -28,9 +28,14 @@ public class LoginTests : BaseTest
         var messageText = await flashMessage.InnerTextAsync();
 
         messageText.Should().Contain("You logged into a secure area");
+
+        // Intentionally failing to demonstrate screenshot capture
+        Assert.Fail("Intentional failure to demonstrate screenshot capture.");
+
     }
 
     [Test]
+    [Category("Regression")]
     public async Task Login_Should_Fail_With_Invalid_Username()
     {
         var loginPage = new LoginPage(Page);
@@ -42,6 +47,7 @@ public class LoginTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
     public async Task Login_Should_Fail_With_Invalid_Password()
     {
         var loginPage = new LoginPage(Page);
@@ -53,6 +59,7 @@ public class LoginTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
     public async Task Login_Should_Fail_With_Empty_Credentials()
     {
         var loginPage = new LoginPage(Page);

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 
-namespace PlaywrightFramework.Utils;
+namespace UIAutomationFramework.Utils;
 
 public static class ConfigReader
 {

@@ -1,8 +1,8 @@
 using NUnit.Framework;
-using PlaywrightFramework.Pages;
-using PlaywrightFramework.Fixtures;
+using UIAutomationFramework.Pages;
+using UIAutomationFramework.Fixtures;
 
-namespace PlaywrightFramework.Tests
+namespace UIAutomationFramework.Tests
 {
     public class DynamicLoadingTests : BaseTest
     {

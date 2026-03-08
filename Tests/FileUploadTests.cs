@@ -1,9 +1,9 @@
 using NUnit.Framework;
-using PlaywrightFramework.Pages;
-using PlaywrightFramework.Utils;
-using PlaywrightFramework.Fixtures;
+using UIAutomationFramework.Pages;
+using UIAutomationFramework.Utils;
+using UIAutomationFramework.Fixtures;
 
-namespace PlaywrightFramework.Tests
+namespace UIAutomationFramework.Tests
 {
     public class FileUploadTests : BaseTest
     {
