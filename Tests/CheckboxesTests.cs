@@ -8,6 +8,7 @@ namespace PlaywrightFramework.Tests
     public class CheckboxesTests : BaseTest
     {
         [Test]
+        [Category("Regression")]
         public async Task CheckFirstCheckbox()
         {
             var checkboxesPage = new CheckboxesPage(Page);

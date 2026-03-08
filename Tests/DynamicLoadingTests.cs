@@ -7,6 +7,7 @@ namespace PlaywrightFramework.Tests
     public class DynamicLoadingTests : BaseTest
     {
         [Test]
+        [Category("Regression")]
         public async Task DynamicLoading_Should_DisplayHelloWorld()
         {
             // Arrange

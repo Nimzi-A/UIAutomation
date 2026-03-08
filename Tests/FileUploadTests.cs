@@ -8,6 +8,7 @@ namespace PlaywrightFramework.Tests
     public class FileUploadTests : BaseTest
     {
         [Test]
+        [Category("Regression")]
         public async Task UploadFileSuccessfully()
         {
             var uploadPage = new FileUploadPage(Page);

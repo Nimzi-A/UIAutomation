@@ -10,6 +10,7 @@ namespace PlaywrightFramework.Tests;
 public class LoginTests : BaseTest
 {
     [Test]
+    [Category("Smoke")]
     public async Task Valid_Login_Should_Succeed()
     {
         await Page.GotoAsync(ConfigReader.BaseUrl + "/login");

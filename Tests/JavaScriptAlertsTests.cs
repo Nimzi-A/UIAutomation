@@ -8,6 +8,7 @@ namespace PlaywrightFramework.Tests
     public class JavaScriptAlertsTests : BaseTest
     {
         [Test]
+        [Category("Regression")]
         public async Task AcceptJavaScriptAlert()
         {
             var alertPage = new JavaScriptAlertsPage(Page);

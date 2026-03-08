@@ -9,6 +9,7 @@ namespace PlaywrightFramework.Tests
     public class DropdownTests : BaseTest
     {
         [Test]
+        [Category("Regression")]
         public async Task SelectDropdownOption()
         {
             var dropdownPage = new DropdownPage(Page);
