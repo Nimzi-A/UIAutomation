@@ -14,6 +14,8 @@ public abstract class BaseTest
     protected IBrowserContext Context = null!;
     protected IPage Page = null!;
 
+    private string ScreenshotDir = null!;
+
     [SetUp]
     public async Task Setup()
     {
@@ -42,6 +44,13 @@ public abstract class BaseTest
         });
 
         Page = await Context.NewPageAsync();
+
+        // Create artifact directory inside project
+        var projectDir = Directory.GetParent(Directory.GetCurrentDirectory())!.Parent!.Parent!.FullName;
+
+        ScreenshotDir = Path.Combine(projectDir, "Artifacts", "Screenshots");
+
+        Directory.CreateDirectory(ScreenshotDir);
     }
 
     [TearDown]
@@ -51,14 +60,10 @@ public abstract class BaseTest
         {
             try
             {
-                var screenshotDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "TestResults", "Screenshots");
-
-                Directory.CreateDirectory(screenshotDir);
-
-                var testName = TestContext.CurrentContext.Test.Name;
+                var testName = TestContext.CurrentContext.Test.MethodName;
                 var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
 
-                var filePath = Path.Combine(screenshotDir, $"{testName}_{timestamp}.png");
+                var filePath = Path.Combine(ScreenshotDir, $"{testName}_{timestamp}.png");
 
                 if (Page != null && !Page.IsClosed)
                 {
