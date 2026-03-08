@@ -1,0 +1,25 @@
+name: Nightly Regression Tests
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+
+jobs:
+  regression-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0
+
+      - run: dotnet restore
+      - run: dotnet build
+
+      - run: |
+          dotnet tool install --global Microsoft.Playwright.CLI
+          playwright install
+
+      - run: dotnet test --filter Category=Regression

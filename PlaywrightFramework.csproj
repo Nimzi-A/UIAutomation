@@ -41,7 +41,8 @@
 </ItemGroup>
 
   <ItemGroup>
-    <None Include=".github\workflows\playwright-ci.yml" />
+    <None Include=".github\workflows\nightly-regression.yml" />
+    <None Include=".github\workflows\smoke-tests.yml" />
   </ItemGroup>
 
 </Project>
