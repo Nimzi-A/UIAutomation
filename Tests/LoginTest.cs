@@ -30,7 +30,7 @@ public class LoginTests : BaseTest
         messageText.Should().Contain("You logged into a secure area");
 
         // Intentionally failing to demonstrate screenshot capture
-        Assert.Fail("Intentional failure to demonstrate screenshot capture.");
+        // Assert.Fail("Intentional failure to demonstrate screenshot capture.");
 
     }
 
