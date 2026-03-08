@@ -40,4 +40,8 @@
   </None>
 </ItemGroup>
 
+  <ItemGroup>
+    <None Include=".github\workflows\playwright-ci.yml" />
+  </ItemGroup>
+
 </Project>
