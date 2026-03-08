@@ -1,10 +1,14 @@
 bin/
 obj/
 TestResults/
+
+.vs/
 .vscode/
+
 *.user
 *.suo
 *.cache
 *.log
+
 .env
 appsettings.*.json
