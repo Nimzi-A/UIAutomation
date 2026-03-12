@@ -112,10 +112,11 @@ public async Task Valid_Login_Should_Succeed()
 {
     var loginPage = new LoginPage(Page);
 
-    await loginPage.GoToAsync();
-    await loginPage.LoginAsync("tomsmith", "SuperSecretPassword!");
+    await loginPage.NavigateAsync();
+    await loginPage.LoginAndWaitForMessageAsync("tomsmith", "SuperSecretPassword!");
+    var messageText = await loginPage.GetFlashMessageAsync();
 
-    await loginPage.SuccessMessage.Should().BeVisibleAsync();
+    messageText.Should().Contain("You logged into a secure area");
 }
 ```
 
