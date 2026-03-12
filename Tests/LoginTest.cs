@@ -1,9 +1,7 @@
 using FluentAssertions;
 using NUnit.Framework;
 using UIAutomationFramework.Fixtures;
-
 using UIAutomationFramework.Pages;
-using UIAutomationFramework.Utils;
 
 namespace UIAutomationFramework.Tests;
 
@@ -13,25 +11,13 @@ public class LoginTests : BaseTest
     [Category("Smoke")]
     public async Task Valid_Login_Should_Succeed()
     {
-        await Page.GotoAsync(ConfigReader.BaseUrl + "/login");
+        var loginPage = new LoginPage(Page);
 
-        var username = Page.Locator("#username");
-        var password = Page.Locator("#password");
-        var loginButton = Page.Locator("button[type='submit']");
-        var flashMessage = Page.Locator("#flash");
-
-        await username.FillAsync("tomsmith");
-        await password.FillAsync("SuperSecretPassword!");
-
-        await loginButton.ClickAsync();
-
-        var messageText = await flashMessage.InnerTextAsync();
+        await loginPage.NavigateAsync();
+        await loginPage.LoginAndWaitForMessageAsync("tomsmith", "SuperSecretPassword!");
+        var messageText = await loginPage.GetFlashMessageAsync();
 
         messageText.Should().Contain("You logged into a secure area");
-
-        // Intentionally failing to demonstrate screenshot capture
-        // Assert.Fail("Intentional failure to demonstrate screenshot capture.");
-
     }
 
     [Test]

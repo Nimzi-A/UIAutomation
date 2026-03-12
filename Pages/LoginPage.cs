@@ -3,25 +3,22 @@ using UIAutomationFramework.Utils;
 
 namespace UIAutomationFramework.Pages;
 
-public class LoginPage
+public class LoginPage : BasePage
 {
-    private readonly IPage _page;
-
-    public LoginPage(IPage page)
+    public LoginPage(IPage page) : base(page)
     {
-        _page = page;
     }
 
     // Locators
-    private ILocator Username => _page.Locator("#username");
-    private ILocator Password => _page.Locator("#password");
-    private ILocator LoginButton => _page.Locator("button[type='submit']");
-    private ILocator FlashMessage => _page.Locator("#flash");
+    private ILocator Username => Page.Locator("#username");
+    private ILocator Password => Page.Locator("#password");
+    private ILocator LoginButton => Page.Locator("button[type='submit']");
+    private ILocator FlashMessage => Page.Locator("#flash");
 
     // Navigation
     public async Task NavigateAsync()
     {
-        await _page.GotoAsync(ConfigReader.BaseUrl + "/login");
+        await Page.GotoAsync(ConfigReader.BaseUrl + "/login");
     }
 
     // Actions
@@ -38,5 +35,11 @@ public class LoginPage
         // Flash message can take a moment to appear
         await FlashMessage.WaitForAsync();
         return await FlashMessage.InnerTextAsync();
+    }
+
+    public async Task LoginAndWaitForMessageAsync(string username, string password)
+    {
+        await LoginAsync(username, password);
+        await FlashMessage.WaitForAsync();
     }
 }
